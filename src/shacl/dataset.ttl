@@ -126,7 +126,7 @@
     sh:datatype xsd:boolean ;
   ] ,
   [
-    sh:path rb:conformsToRdfStarDraft_20211217 ;
+    sh:path rb:conformsToRdf12 ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:boolean ;
@@ -144,7 +144,7 @@
     sh:datatype xsd:boolean ;
   ] ,
   [
-    sh:path rb:usesRdfStar ;
+    sh:path rb:usesTripleTerms ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:boolean ;

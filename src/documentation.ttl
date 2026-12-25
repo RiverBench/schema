@@ -379,6 +379,10 @@ rb:conformsToRdf11 rbdoc:hasDocWeight "1100"^^xsd:int ;
                    rbdoc:hasDocGroup rbdoc:groupTechnicalMetadata .
 
 
+rb:conformsToRdf12 rbdoc:hasDocWeight "1105"^^xsd:int ;
+                   rbdoc:hasDocGroup rbdoc:groupTechnicalMetadata .
+
+
 rb:conformsToRdfStarDraft_20211217 rbdoc:hasDocWeight "1110"^^xsd:int ;
                                    rbdoc:hasDocGroup rbdoc:groupTechnicalMetadata .
 
@@ -493,6 +497,10 @@ rb:usesSystemUnderTest rbdoc:hasDocWeight "104"^^xsd:int .
 
 
 rb:usesTask rbdoc:hasDocWeight "101"^^xsd:int .
+
+
+rb:usesTripleTerms rbdoc:hasDocWeight "1205"^^xsd:int ;
+                   rbdoc:hasDocGroup rbdoc:groupTechnicalMetadata .
 
 
 <https://w3id.org/stax/ontology#hasStreamTypeUsage> rbdoc:hasDocGroup rbdoc:groupTechnicalMetadata ;
