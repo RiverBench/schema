@@ -279,7 +279,7 @@ rb:isSupersetOfProfile rdf:type owl:ObjectProperty ;
 rb:targetCustom rdf:type owl:ObjectProperty ;
                 rdfs:domain sh:NodeShape ;
                 rdfs:range rb:CustomShaclTarget ;
-                rdfs:comment "Custom SHACL-like node target used in RiverBench for datasets where SHACL does not provide adequate means for targeting them (e.g., for RDF-star)."@en ;
+                rdfs:comment "Custom SHACL-like node target used in RiverBench for datasets where SHACL does not provide adequate means for targeting them (e.g., for RDF 1.2 triple terms)."@en ;
                 rdfs:label "Target custom"@en .
 
 
@@ -346,12 +346,22 @@ rb:conformsToRdf11 rdf:type owl:DatatypeProperty ;
                    rdfs:seeAlso <https://www.w3.org/TR/rdf11-concepts/> .
 
 
+###  https://w3id.org/riverbench/schema/metadata#conformsToRdf12
+rb:conformsToRdf12 rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf rb:conformanceProperty ;
+                   rdfs:range xsd:boolean ;
+                   rdfs:comment "Whether the dataset is RDF 1.2-compliant, i.e., does not use any non-standard features, like generalized triples. Note that all standard RDF 1.1 datasets also qualify, as RDF 1.2 is a superset of RDF 1.1."@en ;
+                   rdfs:label "Conforms to W3C RDF 1.2 specification"@en ;
+                   rdfs:seeAlso <https://www.w3.org/TR/rdf12-concepts/> .
+
+
 ###  https://w3id.org/riverbench/schema/metadata#conformsToRdfStarDraft_20211217
 rb:conformsToRdfStarDraft_20211217 rdf:type owl:DatatypeProperty ;
                                    rdfs:subPropertyOf rb:conformanceProperty ;
                                    rdfs:range xsd:boolean ;
-                                   rdfs:comment "Whether the dataset is RDF-star compliant, i.e., does not use any non-standard features. Note that all standard RDF 1.1 datasets also qualify, as RDF-star is a superset of RDF 1.1."@en ;
-                                   rdfs:label "Conforms to W3C RDF-star draft specification as of December 17, 2021"@en ;
+                                   rdfs:comment "Whether the dataset is RDF-star compliant, i.e., does not use any non-standard features. Note that all standard RDF 1.1 datasets also qualify, as RDF-star is a superset of RDF 1.1. This property is deprecated since RiverBench schema release 2.2.0. Use rb:conformsToRdf12 instead."@en ;
+                                   rdfs:label "Conforms to W3C RDF-star draft specification as of December 17, 2021 (deprecated)"@en ;
+                                   owl:deprecated "true"^^xsd:boolean ;
                                    rdfs:seeAlso <https://www.w3.org/2021/12/rdf-star.html> .
 
 
@@ -484,9 +494,19 @@ rb:usesMetric rdf:type owl:DatatypeProperty ;
 rb:usesRdfStar rdf:type owl:DatatypeProperty ;
                rdfs:subPropertyOf rb:conformanceProperty ;
                rdfs:range xsd:boolean ;
-               rdfs:comment "Whether the dataset uses RDF-star features."@en ;
-               rdfs:label "Uses RDF-star"@en ;
+               rdfs:comment "Whether the dataset uses RDF-star features. This property is deprecated since RiverBench schema release 2.2.0. Use rb:usesTripleTerms instead."@en ;
+               rdfs:label "Uses RDF-star (deprecated)"@en ;
+               owl:deprecated "true"^^xsd:boolean ;
                rdfs:seeAlso "https://www.w3.org/2021/12/rdf-star.html"@en .
+
+
+###  https://w3id.org/riverbench/schema/metadata#usesTripleTerms
+rb:usesTripleTerms rdf:type owl:DatatypeProperty ;
+                   rdfs:subPropertyOf rb:conformanceProperty ;
+                   rdfs:range xsd:boolean ;
+                   rdfs:comment "Whether the dataset uses RDF 1.2 triple terms (including reified triples and annotations)."@en ;
+                   rdfs:label "Uses triple terms"@en ;
+                   rdfs:seeAlso <https://www.w3.org/TR/rdf12-concepts/#section-triple-terms> .
 
 
 #################################################################
@@ -698,7 +718,7 @@ rb:Profile rdf:type owl:Class ;
 ###  https://w3id.org/riverbench/schema/metadata#QuotedTripleCountStatistics
 rb:QuotedTripleCountStatistics rdf:type owl:Class ;
                                rdfs:subClassOf rb:Statistics ;
-                               rdfs:comment "Statistics about the number of quoted triples in the dataset."@en ;
+                               rdfs:comment "Statistics about the number of quoted triples (triple terms in RDF 1.2) in the dataset."@en ;
                                rdfs:label "Quoted triple count statistics"@en .
 
 
@@ -817,10 +837,17 @@ rb:fullDistribution rdf:type owl:NamedIndividual ,
                     rdfs:label "Full distribution"@en .
 
 
+###  https://w3id.org/riverbench/schema/metadata#jelly12Distribution
+rb:jelly12Distribution rdf:type owl:NamedIndividual ,
+                                rb:DistributionType ;
+                       rdfs:comment "A streaming distribution in the Jelly binary format, version Jelly-RDF 1.2. The file is a stream of RDF Messages."@en ;
+                       rdfs:label "Jelly-RDF 1.2 distribution"@en .
+
+
 ###  https://w3id.org/riverbench/schema/metadata#jellyDistribution
 rb:jellyDistribution rdf:type owl:NamedIndividual ,
                               rb:DistributionType ;
-                     rdfs:comment "A streaming distribution in the Jelly binary format."@en ;
+                     rdfs:comment "A streaming distribution in the Jelly binary format, version Jelly-RDF 1.1."@en ;
                      rdfs:label "Jelly distribution"@en .
 
 
@@ -841,7 +868,7 @@ rb:streamDistribution rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/riverbench/schema/metadata#yagoTarget
 rb:yagoTarget rdf:type owl:NamedIndividual ,
                        rb:CustomShaclTarget ;
-              rdfs:comment "Custom SHACL-like target for the yago-annotated-facts dataset in RiverBench. Targets the subject of any quoted triple in the graph. There is always exactly one such unique subject."@en ;
+              rdfs:comment "Custom SHACL-like target for the yago-annotated-facts dataset in RiverBench. Targets the subject of any triple term in the graph. There is always exactly one such unique subject."@en ;
               rdfs:label "YAGO annotated facts target"@en .
 
 ###  Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi

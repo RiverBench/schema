@@ -19,5 +19,11 @@ lib:nodeStreamDistribution
                 sh:hasValue rb:jellyDistribution ;
             ] ;
         ]
+        [
+            sh:property [
+                sh:path rb:hasDistributionType ;
+                sh:hasValue rb:jelly12Distribution ;
+            ] ;
+        ]
     )
 .
